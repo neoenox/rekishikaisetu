@@ -68,7 +68,7 @@ pwsh -File scripts/setup.ps1
 pwsh -File scripts/run.ps1
 ```
 
-setupは公式Blender 4.5.3 LTS portable ZIP約400MBとVOICEVOX ENGINE 0.25.2 CPU版約1.8GBを `tools/` に取得し、作業フォルダー内に展開します。8本までのRange取得で再試行・分割キャッシュを使用します。通常の地形取得は16タイルのみです。Remotionは初回にChrome Headless Shellを取得します。バイナリ・依存パッケージ・中間描画はGit対象外です。新しいPCでは環境に合わせて7-Zipのパスを調整してください。
+setupは公式Blender 4.5.3 LTS portable ZIP約400MBとVOICEVOX ENGINE 0.25.2 CPU版約1.8GBを `tools/` に取得し、作業フォルダー内に展開します。8本までのRange取得で再試行・分割キャッシュを使用します。Blenderは公式SHA-256 manifest、VOICEVOXはGitHub Release asset digestと照合し、再利用する分割ファイルもsidecar digestを再計算します。完成アーカイブ全体のSHA-256が一致した場合だけ一時ファイルから正式な保存先へ置き換えます。不一致時は分割キャッシュを破棄し、既存の保存済みファイルを保持します。通常の地形取得は16タイルのみです。Remotionは初回にChrome Headless Shellを取得します。バイナリ・依存パッケージ・中間描画はGit対象外です。新しいPCでは環境に合わせて7-Zipのパスを調整してください。
 
 ## YouTube API操作用の任意依存関係
 
